@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Graduación VIP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;600;800&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --rosa-brillante: #ff758c;
+            --rosa-suave: #ff7eb3;
+            --dorado: #d4af37;
+            --fondo-oscuro: #1a1a2e;
+            --blanco: #ffffff;
+            --texto-oscuro: #2d2d2d;
+        }
+
+        body { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background: #fdf5f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+
+        .mobile-app { background: var(--blanco); width: 100%; max-width: 400px; min-height: 100vh; position: relative; box-shadow: 0 10px 50px rgba(255, 117, 140, 0.15); overflow: hidden; display: flex; flex-direction: column; animation: fadeInUP 1s ease-out forwards; opacity: 0; transform: translateY(30px); }
+
+        @keyframes fadeInUP { to { opacity: 1; transform: translateY(0); } }
+
+        .header-curvo { background: linear-gradient(135deg, var(--rosa-brillante), var(--rosa-suave)); padding: 50px 20px 60px; text-align: center; color: var(--blanco); border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; box-shadow: 0 10px 25px rgba(255, 117, 140, 0.4); position: relative; overflow: hidden; }
+
+        .header-curvo::before, .header-curvo::after { content: '✦'; position: absolute; color: rgba(255, 255, 255, 0.3); font-size: 40px; animation: flotar 3s ease-in-out infinite alternate; }
+        .header-curvo::before { top: 20px; left: 20px; }
+        .header-curvo::after { top: 40px; right: 25px; font-size: 25px; animation-delay: 1s; }
+
+        .icono-graduacion { font-size: 3rem; color: var(--dorado); margin-bottom: 10px; text-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: flotar 4s ease-in-out infinite; }
+
+        @keyframes flotar { 0% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(-10px) rotate(3deg); } }
+
+        .pre-titulo { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; opacity: 0.95; margin-bottom: 5px; font-weight: 700; }
+        .titulo { font-family: 'Cinzel', serif; font-size: 2.6rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); color: var(--blanco); letter-spacing: 1px; }
+        .cursiva { font-family: 'Pinyon Script', cursive; font-size: 2.2rem; margin-top: 5px; line-height: 1; color: #fff0f3; }
+
+        .detalles-card { background: var(--blanco); margin: -40px 20px 20px; padding: 25px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); position: relative; border: 1px solid rgba(255, 117, 140, 0.1); animation: escalarSuave 0.8s ease-out 0.5s forwards; opacity: 0; transform: scale(0.9); }
+
+        @keyframes escalarSuave { to { opacity: 1; transform: scale(1); } }
+
+        .detalle-fila { display: flex; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #f0f0f0; }
+        .detalle-fila:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+        .icono-caja { background: #fff0f3; width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; color: var(--rosa-brillante); font-size: 20px; margin-right: 15px; transition: transform 0.3s; }
+        
+        .info p { margin: 0; font-size: 14px; font-weight: 700; color: var(--texto-oscuro); }
+        .info span { font-size: 11px; color: #888; font-weight: 600; letter-spacing: 1px; }
+
+        .form-section { padding: 0 20px 20px; flex-grow: 1; animation: fadeInUP 0.8s ease-out 0.8s forwards; opacity: 0; }
+        .titulo-form { text-align: center; font-weight: 800; font-size: 13px; color: #888; margin-bottom: 20px; letter-spacing: 2px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .titulo-form::before, .titulo-form::after { content: ''; height: 1px; width: 30px; background: #ddd; }
+
+        .input-cool { width: 100%; padding: 18px; background: #f8f9fa; border: 2px solid transparent; border-radius: 15px; font-family: 'Montserrat', sans-serif; font-size: 14px; text-align: center; box-sizing: border-box; margin-bottom: 20px; font-weight: 600; color: var(--texto-oscuro); transition: all 0.3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.02); }
+        .input-cool:focus { outline: none; border-color: var(--rosa-brillante); background: var(--blanco); }
+
+        .opciones-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .opciones-grid input[type="radio"] { display: none; }
+        .opcion-btn { background: #f8f9fa; border: 2px solid transparent; border-radius: 15px; padding: 15px; text-align: center; font-weight: 700; font-size: 13px; color: #888; cursor: pointer; transition: all 0.4s; }
+        input[type="radio"]:checked + .opcion-btn.si { background: var(--rosa-brillante); color: var(--blanco); box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4); transform: scale(1.05); }
+        input[type="radio"]:checked + .opcion-btn.no { background: #a0a0a0; color: var(--blanco); transform: scale(1.05); }
+
+        .btn-enviar { width: 100%; padding: 18px; background: linear-gradient(135deg, #d4af37, #e5c158); color: var(--blanco); border: none; border-radius: 15px; font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; }
+        
+        .admin-panel { background: var(--fondo-oscuro); color: var(--blanco); padding: 30px 20px; overflow-y: auto; }
+        .admin-panel table { width: 100%; border-collapse: collapse; background: white; color: black; border-radius: 10px; overflow: hidden; font-size: 12px; margin-top: 20px; }
+        .admin-panel th { background: var(--rosa-brillante); color: white; padding: 12px; }
+        .admin-panel td { padding: 12px; text-align: center; border-bottom: 1px solid #eee; }
+
+        .btn-admin-secret { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 35px; height: 35px; cursor: pointer; z-index: 10; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="vista-invitado" class="mobile-app">
+        <button class="btn-admin-secret" onclick="verificarAdmin()"><i class="fa-solid fa-lock"></i></button>
+        <div class="header-curvo">
+            <div class="icono-graduacion"><i class="fa-solid fa-graduation-cap"></i></div>
+            <p class="pre-titulo">Estás invitado a mi</p>
+            <h1 class="titulo">GRADUACIÓN</h1>
+            <p class="cursiva">Acompáñame a celebrarlo</p>
+        </div>
+
+        <div class="detalles-card">
+            <div class="detalle-fila"><div class="icono-caja"><i class="fa-regular fa-calendar-check"></i></div><div class="info"><span>FECHA</span><p>10 de Julio</p></div></div>
+            <div class="detalle-fila"><div class="icono-caja"><i class="fa-regular fa-clock"></i></div><div class="info"><span>HORA</span><p>5:00 pm</p></div></div>
+            <div class="detalle-fila"><div class="icono-caja"><i class="fa-solid fa-location-dot"></i></div><div class="info"><span>LUGAR</span><p>Palapa El Campestre<br><span>(a un lado del Cobach)</span></p></div></div>
+            <div class="detalle-fila" style="justify-content: center; color: var(--rosa-brillante); font-weight: bold; padding-top: 15px;"><i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 18px;"></i> 9191492861</div>
+        </div>
+
+        <div class="form-section">
+            <p class="titulo-form">CONFIRMA TU ASISTENCIA</p>
+            <form id="rsvp-form">
+                <input type="text" id="nombre" class="input-cool" placeholder="Escribe tu nombre completo" required>
+                <div class="opciones-grid">
+                    <label><input type="radio" name="asistencia" value="Sí" id="radio-si" checked><div class="opcion-btn si"><i class="fa-solid fa-check"></i> Sí, iré</div></label>
+                    <label><input type="radio" name="asistencia" value="No"><div class="opcion-btn no"><i class="fa-solid fa-xmark"></i> No podré</div></label>
+                </div>
+                <button type="submit" class="btn-enviar" id="btn-submit">ENVIAR CONFIRMACIÓN</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="vista-admin" class="mobile-app admin-panel hidden">
+        <h2 style="text-align: center; font-family: 'Cinzel'; color: var(--dorado);"><i class="fa-solid fa-user-tie"></i> PANEL ADMIN</h2>
+        <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 15px; margin-bottom: 20px;">
+            <p style="margin: 0 0 10px 0; font-size: 12px; font-weight: bold;">Generar link de invitación:</p>
+            <input type="text" id="nombre-crear-enlace" class="input-cool" style="margin-bottom: 10px; padding: 10px; background: white;" placeholder="Nombre del invitado">
+            <button class="btn-enviar" style="padding: 12px; font-size: 12px;" onclick="crearEnlace()"><i class="fa-solid fa-link"></i> Crear y Copiar</button>
+            <input type="text" id="enlace-generado" class="input-cool hidden" style="margin-top: 10px; font-size: 10px; background: rgba(0,0,0,0.5); color: white;">
+        </div>
+
+        <button class="btn-enviar" style="background: #ff5252; margin-bottom: 20px;" onclick="borrarDatos()"><i class="fa-solid fa-trash"></i> Borrar todos los registros</button>
+
+        <div style="display: flex; justify-content: space-around; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px;">
+            <div style="text-align: center;"><h3 id="total-si" style="margin:0; color: #4CAF50; font-size: 30px;">0</h3><span style="font-size: 10px; font-weight:bold; letter-spacing:1px;">ASISTIRÁN</span></div>
+            <div style="text-align: center;"><h3 id="total-no" style="margin:0; color: #ff5252; font-size: 30px;">0</h3><span style="font-size: 10px; font-weight:bold; letter-spacing:1px;">DECLINADOS</span></div>
+        </div>
+
+        <table id="tabla-asistencia">
+            <thead><tr><th>Nombre</th><th>Estado</th></tr></thead>
+            <tbody></tbody>
+        </table>
+
+        <button class="btn-enviar" style="margin-top: 25px; background: #444; color: white;" onclick="cerrarAdmin()"><i class="fa-solid fa-arrow-left"></i> Salir al inicio</button>
+    </div>
+
+    <script>
+        if (!localStorage.getItem('bd_graduacion')) { localStorage.setItem('bd_graduacion', JSON.stringify([])); }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const nombre = params.get('invitado');
+            if (nombre) { document.getElementById('nombre').value = decodeURIComponent(nombre); }
+        });
+
+        function verificarAdmin() {
+            const pass = prompt("Clave de Administrador:");
+            if (pass === "brisa18") {
+                document.getElementById('vista-invitado').classList.add('hidden');
+                document.getElementById('vista-admin').classList.remove('hidden');
+                actualizarTablaAdmin();
+            } else if(pass) { alert("Clave incorrecta ❌"); }
+        }
+
+        function cerrarAdmin() { document.getElementById('vista-admin').classList.add('hidden'); document.getElementById('vista-invitado').classList.remove('hidden'); }
+
+        function borrarDatos() {
+            if (confirm("¿Estás seguro de que quieres borrar todos los registros?")) {
+                localStorage.setItem('bd_graduacion', JSON.stringify([]));
+                actualizarTablaAdmin();
+                alert("Base de datos limpia.");
+            }
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value;
+            const asistencia = document.querySelector('input[name="asistencia"]:checked').value;
+            const bd = JSON.parse(localStorage.getItem('bd_graduacion'));
+            
+            bd.push({ nombre, asistencia, fecha: new Date().toLocaleDateString() });
+            localStorage.setItem('bd_graduacion', JSON.stringify(bd));
+            
+            const btn = document.getElementById('btn-submit');
+            const txtOriginal = btn.innerHTML;
+            
+            if (document.getElementById('radio-si').checked) {
+                lanzarConfeti();
+                btn.innerHTML = '<i class="fa-solid fa-party-horn"></i> ¡NOS VEMOS PRONTO!';
+                btn.style.background = '#4CAF50';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-envelope"></i> RECIBIDO';
+                btn.style.background = '#888';
+            }
+            
+            setTimeout(() => { btn.innerHTML = txtOriginal; btn.style.background = ''; document.getElementById('nombre').value = ''; }, 3500);
+        });
+
+        function lanzarConfeti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }, colors: ['#ff758c', '#d4af37', '#ffffff'] }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }, colors: ['#ff758c', '#d4af37', '#ffffff'] }));
+            }, 250);
+        }
+
+        function crearEnlace() {
+            const nombre = document.getElementById('nombre-crear-enlace').value;
+            if(!nombre) return alert('Escribe un nombre primero');
+            const url = `${window.location.origin}${window.location.pathname}?invitado=${encodeURIComponent(nombre)}`;
+            const input = document.getElementById('enlace-generado');
+            input.value = url; input.classList.remove('hidden'); input.select(); document.execCommand("copy"); alert("¡Link copiado!");
+        }
+
+        function actualizarTablaAdmin() {
+            const bd = JSON.parse(localStorage.getItem('bd_graduacion'));
+            const tbody = document.querySelector('#tabla-asistencia tbody');
+            tbody.innerHTML = '';
+            let si = 0, no = 0;
+            bd.reverse().forEach(item => {
+                if(item.asistencia === 'Sí') si++; else no++;
+                tbody.innerHTML += `<tr><td style="font-weight: 600;">${item.nombre}</td><td style="color: ${item.asistencia==='Sí'?'#4CAF50':'#ff5252'}; font-weight: bold;">${item.asistencia === 'Sí' ? '<i class="fa-solid fa-check"></i> Sí' : '<i class="fa-solid fa-xmark"></i> No'}</td></tr>`;
+            });
+            document.getElementById('total-si').textContent = si;
+            document.getElementById('total-no').textContent = no;
+        }
+    </script>
+</body>
+</html> 
